@@ -1,0 +1,20 @@
+:root{--bg:#ffe24a;--ink:#16130a;--paper:#fffef9;--on:#ffe24a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,"Segoe UI",Inter,"Fira Sans",Roboto,"Noto Sans",system-ui,sans-serif}
+main{width:100%;max-width:440px;margin:0 auto;padding:36px 20px 24px;flex:1}
+h1{font-size:44px;line-height:1;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}p{margin:0 0 22px}
+#spent{font-size:72px;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+input{display:block;width:100%;height:50px;margin-top:5px;padding:0 14px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:18px;font-weight:400}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{display:block;width:100%;min-height:54px;margin-top:10px;padding:12px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--on);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.second{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:46px;font-weight:600;font-size:17px;margin-top:4px}
+#states{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+#states button{margin:0;min-height:104px;background:var(--paper);color:var(--ink);text-align:left}
+#states button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#states span{display:block;font-weight:400;font-size:15px;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#paper{display:block;width:100%;height:auto;margin-bottom:18px}.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{padding:0 20px 20px;text-align:center;font-size:14px}a{color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none;margin:0}
+#share[hidden]+#save{background:var(--ink);color:var(--on);text-decoration:none;min-height:54px}

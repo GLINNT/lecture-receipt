@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Lecture Receipt: what did that class cost you?</title>
+<meta name="description" content="Tap where class time really went and get a receipt for it, in tuition dollars. Free, no account.">
+<meta property="og:title" content="What did that class cost you?">
+<meta property="og:description" content="Tap where class time really went and get a receipt for it, in tuition dollars.">
+<meta property="og:image" content="https://glinnt.github.io/lecture-receipt/docs/receipt.png">
+<meta name="theme-color" content="#ffe24a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="setup">
+    <h1>What did that class cost you?</h1>
+    <p>Tap where the time really goes. Get a receipt.</p>
+    <label>Class<input id="name" maxlength="22" placeholder="MATH 1013" autocomplete="off" required></label>
+    <label>What you paid for this course ($)<input id="fee" type="number" inputmode="decimal" min="1" max="99999" step="any" required></label>
+    <div class="three">
+      <label>Minutes each<input id="len" type="number" inputmode="numeric" min="5" max="600" value="80" required></label>
+      <label>Times a week<input id="per" type="number" inputmode="numeric" min="1" max="14" value="2" required></label>
+      <label>Weeks<input id="weeks" type="number" inputmode="numeric" min="1" max="52" value="12" required></label>
+    </div>
+    <button name="go" value="live">Class is starting</button>
+    <button name="go" value="after" class="second">Class already happened</button>
+  </form>
+
+  <section id="live" hidden>
+    <h1><span id="spent">$0.00</span></h1>
+    <p id="line"></p>
+    <div id="states" role="group" aria-label="What's happening right now?"></div>
+    <button id="end">Print my receipt</button>
+  </section>
+
+  <form id="after" hidden>
+    <h1>Where did the time go?</h1>
+    <p id="left" role="status"></p>
+    <div id="mins"></div>
+    <button>Print my receipt</button>
+  </form>
+
+  <section id="done" hidden>
+    <h1 class="hide">Your receipt</h1>
+    <img id="paper" alt="">
+    <button id="share">Share it</button>
+    <button id="save" class="second">Save the picture</button>
+    <button id="again" class="second">New class</button>
+  </section>
+</main>
+<footer>Everything stays on your device. © 2026 GLINNT. <a href="https://github.com/GLINNT/lecture-receipt">Code</a></footer>
+<script src="receipt.js"></script><script src="app.js"></script>
+</body>
+</html>

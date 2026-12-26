@@ -90,6 +90,7 @@ $("after").onsubmit = e => {
   if (!Object.values(run.mins).some(Boolean)) { $("left").textContent = "Fill in at least one."; return; }
   run.done = true; keep(); paint();
 };
+$("back").onclick = () => { run = null; show("setup"); };
 $("share").onclick = () => navigator.share({ files: [picture] }).catch(() => {});
 $("save").onclick = () => { const a = document.createElement("a"); a.href = $("paper").src; a.download = "lecture-receipt.png"; a.click(); };
 $("again").onclick = () => { const c = run.c; run = null; try { localStorage.removeItem(KEY); } catch { /* fine */ } $("name").value = c.name; $("fee").value = c.fee; show("setup"); };

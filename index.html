@@ -19,7 +19,8 @@
     <h1>What did that class cost you?</h1>
     <p>Tap where the time really goes. Get a receipt.</p>
     <label>Class<input id="name" maxlength="22" placeholder="MATH 1013" autocomplete="off" required></label>
-    <label>What you paid for this course ($)<input id="fee" type="number" inputmode="decimal" min="1" max="99999" step="any" required></label>
+    <label>What you paid for this course ($)<input id="fee" type="number" inputmode="decimal" min="1" max="99999" step="any" aria-describedby="feehint" required></label>
+    <p id="feehint" class="hint">Not sure? Divide your tuition for the year by the number of courses you take.</p>
     <div class="three">
       <label>Minutes each<input id="len" type="number" inputmode="numeric" min="5" max="600" value="80" required></label>
       <label>Times a week<input id="per" type="number" inputmode="numeric" min="1" max="14" value="2" required></label>
@@ -41,6 +42,7 @@
     <p id="left" role="status"></p>
     <div id="mins"></div>
     <button>Print my receipt</button>
+    <button type="button" id="back" class="second">Go back</button>
   </form>
 
   <section id="done" hidden>

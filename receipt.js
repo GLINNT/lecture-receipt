@@ -9,6 +9,13 @@ const STATES = [
 const perMinute = c => c.fee / (c.len * c.per * c.weeks);
 const money = n => "$" + n.toFixed(2);
 
+// Forgot to print? The clock stops when class does. now is how long the current button has been on, in minutes.
+function clock(c, mins, state, now) {
+  const m = { ...mins }, used = Object.values(m).reduce((a, b) => a + b, 0), room = Math.max(0, c.len - used);
+  if (state) m[state] = (m[state] || 0) + Math.min(Math.max(0, now), room);
+  return { mins: m, over: !!state && now >= room };
+}
+
 // Work in whole cents, and give any leftover cent to the biggest line, so the receipt always adds up.
 function bill(c, mins) {
   const total = Math.round(perMinute(c) * STATES.reduce((a, s) => a + (mins[s.id] || 0), 0) * 100);
@@ -26,4 +33,4 @@ function verdict(b) {
   if (part("gone") >= 0.3) return "THE WALL SAYS THANKS";
   return part("learn") >= 0.5 ? "FAIR VALUE, ALLEGEDLY" : "COULD HAVE BEEN AN EMAIL";
 }
-if (typeof module !== "undefined") module.exports = { STATES, perMinute, money, bill, verdict };
+if (typeof module !== "undefined") module.exports = { STATES, perMinute, money, clock, bill, verdict };

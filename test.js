@@ -1,4 +1,4 @@
-const { test } = require("node:test"), assert = require("node:assert"), { bill, perMinute, verdict } = require("./receipt.js");
+const { test } = require("node:test"), assert = require("node:assert"), { bill, clock, perMinute, verdict } = require("./receipt.js");
 const c = { fee: 960, len: 80, per: 2, weeks: 12 };
 test("price per minute", () => assert.equal(perMinute(c), 0.5));
 test("lines always add up to the total", () => {
@@ -11,3 +11,10 @@ test("lines always add up to the total", () => {
 });
 test("empty lines stay off", () => assert.deepEqual(bill(c, { phone: 80 }).rows.map(r => [r.id, r.cents]), [["phone", 4000]]));
 test("verdicts", () => { assert.match(verdict(bill(c, { learn: 80 })), /SUSPICIOUS/); assert.match(verdict(bill(c, { learn: 40, tangent: 40 })), /TANGENTS/); });
+test("the clock stops when class does", () => {
+  assert.deepEqual(clock(c, { learn: 30 }, "phone", 20), { mins: { learn: 30, phone: 20 }, over: false });
+  assert.deepEqual(clock(c, { learn: 30 }, "phone", 1440), { mins: { learn: 30, phone: 50 }, over: true });
+  assert.deepEqual(clock(c, { learn: 80 }, "gone", 5), { mins: { learn: 80, gone: 0 }, over: true });
+  assert.deepEqual(clock(c, { learn: 30 }, null, 99), { mins: { learn: 30 }, over: false });
+  assert.deepEqual(clock(c, {}, "learn", -5), { mins: { learn: 0 }, over: false });
+});

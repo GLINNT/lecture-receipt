@@ -6,13 +6,12 @@ const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(run)); } cat
 
 // Times are saved as clock times, so a locked phone or a reload doesn't lose any.
 function minutes(now = Date.now()) {
-  const m = { ...run.mins };
-  if (run.state) m[run.state] = (m[run.state] || 0) + (now - run.since) / 60000;
-  return m;
+  return clock(run.c, run.mins, run.state, (now - run.since) / 60000).mins;
 }
 function tick() {
   const m = minutes(), rate = perMinute(run.c);
   $("spent").textContent = money(rate * Object.values(m).reduce((a, b) => a + b, 0));
+  if (clock(run.c, run.mins, run.state, (Date.now() - run.since) / 60000).over) $("line").textContent = "Class time is up, so the clock stopped. Print your receipt.";
   for (const b of $("states").children) {
     b.setAttribute("aria-pressed", b.dataset.s === run.state);
     b.lastChild.textContent = money(rate * (m[b.dataset.s] || 0));

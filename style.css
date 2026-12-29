@@ -19,3 +19,4 @@ footer{padding:0 20px 20px;text-align:center;font-size:14px}a{color:inherit}
 input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none;margin:0}
 #share[hidden]+#save{background:var(--ink);color:var(--on);text-decoration:none;min-height:54px}
 .hint{font-size:15px;margin:-8px 0 16px}
+.two{display:grid;grid-template-columns:1fr 110px;gap:10px}.more{margin:18px 0 0;text-align:center;font-size:16px}#say:empty{display:none}#say{margin:10px 0 0;font-weight:600}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>What did your skipped classes cost? Lecture Receipt</title>
+<meta name="description" content="Count the classes you skipped this term and get the receipt, in tuition dollars. Free, no account.">
+<link rel="canonical" href="https://glinnt.github.io/lecture-receipt/skipped.html">
+<meta property="og:title" content="What did skipping cost you?">
+<meta property="og:description" content="Count the classes you skipped this term and get the receipt, in tuition dollars.">
+<meta property="og:image" content="https://glinnt.github.io/lecture-receipt/docs/skipped.png">
+<meta name="theme-color" content="#ffe24a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="setup">
+    <h1>What did skipping cost you?</h1>
+    <p>Count the classes you missed. Get the receipt.</p>
+    <label>What you paid for one course ($)<input id="fee" type="number" inputmode="decimal" min="1" max="99999" step="any" aria-describedby="feehint" required></label>
+    <p id="feehint" class="hint">Not sure? Divide your tuition for the year by the number of courses you take.</p>
+    <label>Classes in one course this term<input id="classes" type="number" inputmode="numeric" min="1" max="200" value="24" aria-describedby="classhint" required></label>
+    <p id="classhint" class="hint">Twice a week for 12 weeks is 24.</p>
+    <div id="courses"></div>
+    <button type="button" id="add" class="second">Add a course</button>
+    <p id="say" role="status"></p>
+    <button>Print my receipt</button>
+    <p class="more">In class right now? <a href="./">Get a receipt for today's class</a></p>
+  </form>
+
+  <section id="done" hidden>
+    <h1 class="hide">Your receipt</h1>
+    <img id="paper" alt="">
+    <button id="share">Share it</button>
+    <button id="save" class="second">Save the picture</button>
+    <button id="again" class="second">Change something</button>
+  </section>
+</main>
+<footer>Everything stays on your device. © 2026 GLINNT. <a href="https://github.com/GLINNT/lecture-receipt">Code</a></footer>
+<script src="receipt.js"></script><script src="paper.js"></script><script src="skipped.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ What did that class cost you? Tap where the time really goes and get a receipt f
 
 ![A receipt: actual learning $15.50, prof's life story $9.51, scrolling $11.00](docs/receipt.png)
 
+- **[Skipped some?](https://glinnt.github.io/lecture-receipt/skipped.html)** Count the classes you missed this term and get that receipt too
 - Tap during class, or fill in the minutes afterwards
 - Works on a phone, with no account
 - Nothing you type leaves your device

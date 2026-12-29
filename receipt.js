@@ -33,4 +33,16 @@ function verdict(b) {
   if (part("gone") >= 0.3) return "THE WALL SAYS THANKS";
   return part("learn") >= 0.5 ? "FAIR VALUE, ALLEGEDLY" : "COULD HAVE BEEN AN EMAIL";
 }
-if (typeof module !== "undefined") module.exports = { STATES, perMinute, money, clock, bill, verdict };
+// Skipped classes: each course costs the same, spread over the classes in the term.
+function skipBill(fee, classes, courses) {
+  const rows = courses.map(c => ({ line: c.name.toUpperCase(), skipped: Math.min(c.skipped, classes), cents: Math.round(fee * 100 * Math.min(c.skipped, classes) / classes) }));
+  return { rows, total: rows.reduce((a, r) => a + r.cents, 0), part: rows.reduce((a, r) => a + r.skipped, 0) / (classes * rows.length) };
+}
+function skipVerdict(part) {
+  if (!part) return "PERFECT ATTENDANCE. SURE.";
+  if (part < 0.1) return "PRACTICALLY A SAINT";
+  if (part < 0.25) return "THE BED WAS WARM";
+  if (part < 0.5) return "PROF THINKS YOU DROPPED";
+  return part < 1 ? "MAJORED IN SLEEP" : "DID YOU EVEN FIND THE ROOM?";
+}
+if (typeof module !== "undefined") module.exports = { STATES, perMinute, money, clock, bill, verdict, skipBill, skipVerdict };
